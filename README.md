@@ -17,11 +17,12 @@ npm test
 ```
 
 For local development, serve this directory using any static HTTP server on `localhost`, then open `index.html`.
+The public login/landing page opens `index.html`; the existing management application opens as `essh_mgt_system.html`.
 
 ## Publish a release
 
 1. Choose a new numeric `MAJOR.MINOR.PATCH` version.
-2. Update `ESSH_APP_VERSION` in both `index.html` and `essh.html`, `APP_VERSION` and `RELEASE_NOTES` in `sw.js`, and `version` in `package.json`.
+2. Update `ESSH_APP_VERSION` in `essh_mgt_system.html` and `essh.html`, `APP_VERSION` and `RELEASE_NOTES` in `sw.js`, and `version` in `package.json`.
 3. Run `npm test`.
 4. Publish the complete static app directory to the same HTTPS origin and path used by existing users. Configure your hosting provider to serve HTTPS and avoid stale caching of `sw.js` (revalidate it on each request); ordinary app assets may use normal cache headers.
 5. Also publish a downloadable archive such as `Leo-WorkSuite-ESSH-<version>.zip` containing all runtime files: both HTML pages, `sw.js`, `update-manager.js`, `manifest.json`, the supplied logo, and the Leo WorkSuite PWA icons. Do not include development-only files as runtime dependencies.
