@@ -579,6 +579,263 @@
       max-width: calc(100vw - var(--sidebar-width));
     }
 
+    .essh-hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 0.85fr);
+      align-items: center;
+      gap: 38px;
+      min-height: 360px;
+      margin-bottom: 22px;
+      padding: 42px 44px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(11, 137, 107, 0.13), transparent 26%),
+        linear-gradient(135deg, var(--bg-surface) 0%, rgba(245, 248, 251, 0.92) 100%);
+      box-shadow: var(--shadow-md);
+    }
+
+    body.dark-mode .essh-hero {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(11, 137, 107, 0.18), transparent 26%),
+        linear-gradient(135deg, var(--bg-surface) 0%, #101a2a 100%);
+    }
+
+    .essh-hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .essh-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    .essh-hero h1 {
+      max-width: 760px;
+      color: var(--primary);
+      font-size: clamp(2rem, 3.2vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -1.8px;
+    }
+
+    body.dark-mode .essh-hero h1 {
+      color: #ffffff;
+    }
+
+    .essh-hero-copy > p {
+      max-width: 650px;
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .essh-hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .essh-hero-actions .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+    }
+
+    .hero-preview {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      border: 1px solid rgba(18, 56, 90, 0.16);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      box-shadow: 0 18px 35px rgba(18, 56, 90, 0.16);
+      transform: perspective(1200px) rotateY(-2deg);
+    }
+
+    .hero-preview-bar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 13px;
+      background: var(--primary);
+    }
+
+    .hero-preview-bar i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    .hero-preview-bar i:nth-child(2) {
+      background: #f59e0b;
+    }
+
+    .hero-preview-bar i:nth-child(3) {
+      background: #22c55e;
+    }
+
+    .hero-preview-body {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      min-height: 245px;
+    }
+
+    .hero-preview-sidebar {
+      padding: 13px 9px;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .hero-preview-sidebar span {
+      display: block;
+      width: 48px;
+      height: 7px;
+      margin-bottom: 12px;
+      border-radius: 5px;
+      background: var(--border);
+    }
+
+    .hero-preview-sidebar span:first-child {
+      height: 24px;
+      background: rgba(11, 137, 107, 0.16);
+    }
+
+    .hero-preview-content {
+      padding: 16px;
+    }
+
+    .hero-preview-title {
+      width: 62%;
+      height: 11px;
+      margin-bottom: 14px;
+      border-radius: 5px;
+      background: var(--primary);
+      opacity: 0.9;
+    }
+
+    .hero-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hero-preview-card {
+      min-height: 70px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg-surface);
+    }
+
+    .hero-preview-card i {
+      display: block;
+      color: var(--accent);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-preview-card strong,
+    .hero-preview-card span {
+      display: block;
+      height: 6px;
+      border-radius: 5px;
+      background: var(--border);
+    }
+
+    .hero-preview-card strong {
+      width: 58%;
+      height: 9px;
+      margin-bottom: 7px;
+      background: var(--primary);
+    }
+
+    .hero-preview-chart {
+      height: 82px;
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    .hero-preview-chart i {
+      flex: 1;
+      height: var(--chart-height);
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, var(--accent), rgba(11, 137, 107, 0.22));
+    }
+
+    .essh-feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .essh-feature-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 112px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .essh-feature-card > i {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: rgba(11, 137, 107, 0.1);
+      color: var(--accent);
+    }
+
+    .essh-feature-card span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .essh-feature-card h3 {
+      margin: 3px 0 5px;
+      color: var(--primary);
+      font-size: 0.94rem;
+    }
+
+    body.dark-mode .essh-feature-card h3 {
+      color: #ffffff;
+    }
+
+    .essh-feature-card p {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+
     .view-section {
       display: none;
       animation: fadeIn 0.22s ease;
@@ -1298,6 +1555,90 @@
       .form-grid-3 {
         grid-template-columns: 1fr;
       }
+
+      .essh-hero {
+        grid-template-columns: 1fr;
+        padding: 34px 28px;
+      }
+
+      .hero-preview {
+        max-width: 620px;
+        width: 100%;
+        transform: none;
+      }
+
+      .essh-feature-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .main-content {
+        min-width: 0;
+        overflow: hidden;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .essh-hero {
+        min-height: auto;
+        padding: 28px 20px;
+        gap: 24px;
+      }
+
+      .essh-hero h1 {
+        font-size: 2.05rem;
+        letter-spacing: -1px;
+      }
+
+      .essh-hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .essh-hero-actions .btn {
+        justify-content: center;
+      }
+
+      .hero-preview-body {
+        grid-template-columns: 48px 1fr;
+      }
+
+      .hero-preview-content {
+        padding: 12px;
+      }
+
+      .hero-preview-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-preview-card:last-child {
+        display: none;
+      }
+
+      .main-content [style*="minmax(420px"] {
+        grid-template-columns: 1fr !important;
+      }
+
+      .main-content [style*="repeat(auto-fit"] {
+        max-width: 100%;
+      }
+
+      .data-card,
+      .table-wrapper,
+      .slip-meta-grid {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .data-table {
+        max-width: 100%;
+      }
     }
   </style>
 </head>
@@ -1541,20 +1882,83 @@
            1. USER DASHBOARD PANEL
            ======================================================================== -->
       <section id="view-user-dashboard" class="view-section active">
-        <div class="view-header">
-          <div class="view-title-group">
-            <h2><i class="fa-solid fa-chart-pie" style="color:var(--accent);"></i> ESSH User Dashboard</h2>
-            <p>Real-time oversight of Environment, Security, Occupational Safety, Health metrics and emergency
-              readiness.</p>
+        <div class="essh-hero">
+          <div class="essh-hero-copy">
+            <div class="essh-hero-eyebrow">
+              <i class="fa-solid fa-shield-heart"></i>
+              Protect. Prevent. Perform.
+            </div>
+            <h1>The Integrated ESSH Management Platform for Safer Operations</h1>
+            <p>Centralize environmental compliance, security readiness, occupational safety, health monitoring, and
+              emergency response in one mission-ready system.</p>
+            <div class="essh-hero-actions">
+              <button type="button" class="btn btn-primary" onclick="openModal('modalAddJha')">
+                <i class="fa-solid fa-plus"></i> Create New JHA
+              </button>
+              <button type="button" class="btn btn-outline" onclick="switchView('view-compliance')">
+                <i class="fa-solid fa-file-shield"></i> Review Compliance
+              </button>
+            </div>
           </div>
-          <div class="view-action-group">
-            <button type="button" class="btn btn-outline" onclick="exportSummaryStatsCSV()">
-              <i class="fa-solid fa-file-csv"></i> Export Executive Summary
-            </button>
-            <button type="button" class="btn btn-accent" onclick="openModal('modalAddJha')">
-              <i class="fa-solid fa-plus"></i> New JHA
-            </button>
+
+          <div class="hero-preview" aria-label="ESSH command center preview">
+            <div class="hero-preview-bar"><i></i><i></i><i></i></div>
+            <div class="hero-preview-body">
+              <div class="hero-preview-sidebar">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="hero-preview-content">
+                <div class="hero-preview-title"></div>
+                <div class="hero-preview-grid">
+                  <div class="hero-preview-card">
+                    <i class="fa-solid fa-hard-hat"></i><strong></strong><span></span>
+                  </div>
+                  <div class="hero-preview-card">
+                    <i class="fa-solid fa-shield-halved"></i><strong></strong><span></span>
+                  </div>
+                  <div class="hero-preview-card">
+                    <i class="fa-solid fa-heart-pulse"></i><strong></strong><span></span>
+                  </div>
+                </div>
+                <div class="hero-preview-chart">
+                  <i style="--chart-height:42%"></i>
+                  <i style="--chart-height:68%"></i>
+                  <i style="--chart-height:55%"></i>
+                  <i style="--chart-height:82%"></i>
+                  <i style="--chart-height:64%"></i>
+                  <i style="--chart-height:92%"></i>
+                  <i style="--chart-height:78%"></i>
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <div class="essh-feature-strip">
+          <article class="essh-feature-card">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <span>01</span>
+              <h3>Intelligent Risk Control</h3>
+              <p>Assess job hazards, assign controls, and monitor critical safety actions.</p>
+            </div>
+          </article>
+          <article class="essh-feature-card">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <div>
+              <span>02</span>
+              <h3>Compliance Oversight</h3>
+              <p>Manage permits, statutory requirements, inspections, and corrective actions.</p>
+            </div>
+          </article>
+          <article class="essh-feature-card">
+            <i class="fa-solid fa-user-shield"></i>
+            <div>
+              <span>03</span>
+              <h3>Emergency Readiness</h3>
+              <p>Coordinate ERT rosters, response teams, resources, and incident readiness.</p>
+            </div>
+          </article>
         </div>
 
         <!-- KPI SUMMARY GRID -->
@@ -4335,19 +4739,23 @@
     }
 
     function updateAllBadges() {
-      document.getElementById('countRegProjects').textContent = projects.length;
-      document.getElementById('countRegDepts').textContent = departments.length;
-      document.getElementById('countRegOrg').textContent = tableOrg.length;
-      document.getElementById('countRegErt').textContent = ertMembers.length;
+      const badgeValues = {
+        countRegProjects: projects.length,
+        countRegDepts: departments.length,
+        countRegOrg: tableOrg.length,
+        countRegErt: ertMembers.length,
+        badgeMedicalCount: medicalEquip.length,
+        badgeMoaCount: moas.length,
+        badgeJhaCount: jhas.length,
+        badgeEmployeeCount: employees.length,
+        badgeComplianceCount: complianceList.length,
+        badgeRecycleCount: recycleBin.length
+      };
 
-      document.getElementById('badgeMedicalCount').textContent = medicalEquip.length;
-      document.getElementById('badgeMoaCount').textContent = moas.length;
-      document.getElementById('badgeJhaCount').textContent = jhas.length;
-      document.getElementById('badgeEmployeeCount').textContent = employees.length;
-      document.getElementById('badgeComplianceCount').textContent = complianceList.length;
-
-      const bRecycle = document.getElementById('badgeRecycleCount');
-      if (bRecycle) bRecycle.textContent = recycleBin.length;
+      Object.entries(badgeValues).forEach(([id, value]) => {
+        const badge = document.getElementById(id);
+        if (badge) badge.textContent = value;
+      });
     }
 
     function populateDropdowns() {
