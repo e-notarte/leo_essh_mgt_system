@@ -10,6 +10,7 @@ const CACHE_NAME = `rii-essh-cache-v${APP_VERSION}`;
 const PRECACHE_ASSETS = [
   './',
   './index.html',
+  './essh_mgt_system.html',
   './essh.html',
   './manifest.json',
   './update-manager.js',
