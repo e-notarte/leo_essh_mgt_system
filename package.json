@@ -1,0 +1,8 @@
+{
+  "name": "leo-worksuite-essh-pwa",
+  "private": true,
+  "version": "1.0.4",
+  "scripts": {
+    "test": "node --test"
+  }
+}
