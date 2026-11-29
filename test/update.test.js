@@ -27,7 +27,7 @@ test('release version is synchronized across both app entry points and the servi
   const root = path.join(__dirname, '..');
   const packageVersion = require(path.join(root, 'package.json')).version;
   const workerVersion = fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/const APP_VERSION = '([^']+)'/)[1];
-  for (const page of ['index.html', 'essh.html']) {
+  for (const page of ['essh_mgt_system.html', 'essh.html']) {
     const source = fs.readFileSync(path.join(root, page), 'utf8');
     const pageVersion = source.match(/const ESSH_APP_VERSION = '([^']+)'/)[1];
     assert.equal(pageVersion, packageVersion);
