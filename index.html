@@ -108,6 +108,10 @@
     .key-dialog input:focus { outline: 3px solid rgba(7,150,111,.15); border-color: var(--green); }
     .key-dialog-error { min-height: 20px; margin: 7px 0 12px; color: #dc2626; font-size: 12px; }
     .key-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .request-dialog { width: min(480px, calc(100% - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
+    .request-dialog label { margin-top: 12px; }
+    .request-contact { margin-bottom: 16px !important; }
+    .request-contact a { color: var(--green-dark); font-weight: 600; text-decoration: underline; }
 
     .hero {
       min-height: 690px;
@@ -277,7 +281,7 @@
           aria-label="Install Leo WorkSuite ESSH" title="Install Leo WorkSuite ESSH">
           <span aria-hidden="true">&#8595;</span> Install App
         </button>
-        <a class="button button-primary" href="essh_mgt_system.html">Request Demo</a>
+        <button class="button button-primary" id="demoRequestOpenButton" type="button">Request Demo</button>
       </div>
     </div>
   </header>
@@ -372,6 +376,23 @@
       <span>Environment, Security, Safety &amp; Health</span>
     </div>
   </footer>
+  <dialog class="key-dialog request-dialog" id="demoRequestDialog" aria-labelledby="demoRequestTitle">
+    <form id="demoRequestForm">
+      <h2 id="demoRequestTitle">Request an ESSH demo</h2>
+      <p>Share your contact details to request an ESSH walkthrough.</p>
+      <label for="demoRequestName">Your name</label>
+      <input id="demoRequestName" name="name" type="text" autocomplete="name" required>
+      <label for="demoRequestEmail">Email address</label>
+      <input id="demoRequestEmail" name="email" type="email" autocomplete="email" required>
+      <label for="demoRequestPhone">Phone number</label>
+      <input id="demoRequestPhone" name="phone" type="tel" autocomplete="tel" required>
+      <p class="request-contact">Continue to open an email draft, review it, and send it to <a href="mailto:leoworksuite@outlook.com">leoworksuite@outlook.com</a>. You can also call us at <a href="tel:+639613698158">09613698158</a>.</p>
+      <div class="key-dialog-actions">
+        <button class="button button-secondary" id="cancelDemoRequest" type="button">Cancel</button>
+        <button class="button button-primary" type="submit">Continue to Email</button>
+      </div>
+    </form>
+  </dialog>
   <dialog class="key-dialog" id="loginDialog" aria-labelledby="loginTitle">
     <form id="loginForm">
       <h2 id="loginTitle">Sign in to your workspace</h2>
@@ -413,7 +434,36 @@
     const installKeyForm = document.getElementById('installKeyForm');
     const installKeyInput = document.getElementById('installKeyInput');
     const installKeyError = document.getElementById('installKeyError');
+    const demoRequestDialog = document.getElementById('demoRequestDialog');
+    const demoRequestForm = document.getElementById('demoRequestForm');
     let deferredInstallPrompt = null;
+
+    document.getElementById('demoRequestOpenButton').addEventListener('click', function () {
+      demoRequestDialog.showModal();
+      document.getElementById('demoRequestName').focus();
+    });
+
+    document.getElementById('cancelDemoRequest').addEventListener('click', function () {
+      demoRequestDialog.close();
+    });
+
+    demoRequestForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const request = new FormData(demoRequestForm);
+      const body = [
+        'Hello Leo WorkSuite team,',
+        '',
+        'I would like to request a demo of the ESSH Management System.',
+        '',
+        `Name: ${request.get('name')}`,
+        `Email: ${request.get('email')}`,
+        `Phone: ${request.get('phone')}`
+      ].join('\n');
+      const emailUrl = 'mailto:leoworksuite@outlook.com?subject=' +
+        encodeURIComponent('ESSH demo request') + '&body=' + encodeURIComponent(body);
+      demoRequestDialog.close();
+      window.location.href = emailUrl;
+    });
 
     document.getElementById('loginOpenButton').addEventListener('click', function () {
       loginError.textContent = '';
