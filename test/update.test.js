@@ -176,6 +176,7 @@ test('a successful user-requested download precaches files before activating the
   await downloadPromise;
 
   assert.equal(downloadedAssets.includes('./update-manager.js'), true);
+  assert.equal(downloadedAssets.includes('./essh-auth.js'), true);
   assert.equal(skipWaitingCalled, true);
   assert.equal(replies.length, 1);
   assert.equal(replies[0].type, 'UPDATE_READY');
