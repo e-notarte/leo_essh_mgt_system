@@ -21,7 +21,7 @@ npm test
 ```
 
 For local development, serve this directory using any static HTTP server on `localhost`, then open `index.html`.
-The public login/landing page opens `index.html`; the existing management application opens as `essh_mgt_system.html`.
+The public login/landing page opens `index.html`; the existing management application opens as `essh_mgt_system.html`. When the landing page is opened as an installed app, it hides the Install App button while keeping Log in available.
 
 ## Publish a release
 
