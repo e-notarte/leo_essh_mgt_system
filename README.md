@@ -1,4 +1,4 @@
-# Leo WorkSuite ESSH PWA
+# Leo WorkSuite Safety & Compliance
 
 This project is a static Progressive Web App (PWA), not a packaged desktop application. It has no desktop runtime, installer, release hosting configuration, or compile/build step. The deployable application is the set of static files in this directory.
 
@@ -29,7 +29,7 @@ The public login/landing page opens `index.html`; the existing management applic
 2. Update `ESSH_APP_VERSION` in `essh_mgt_system.html` and `essh.html`, `APP_VERSION` and `RELEASE_NOTES` in `sw.js`, and `version` in `package.json`.
 3. Run `npm test`.
 4. Publish the complete static app directory to the same HTTPS origin and path used by existing users. Configure your hosting provider to serve HTTPS and avoid stale caching of `sw.js` (revalidate it on each request); ordinary app assets may use normal cache headers.
-5. Also publish a downloadable archive such as `Leo-WorkSuite-ESSH-<version>.zip` containing all runtime files: both HTML pages, `sw.js`, `update-manager.js`, `essh-auth.js`, `manifest.json`, the supplied logo, and the Leo WorkSuite PWA icons. Do not include development-only files as runtime dependencies.
+5. Also publish a downloadable archive such as `Leo-WorkSuite-Safety-Compliance-<version>.zip` containing all runtime files: both HTML pages, `sw.js`, `update-manager.js`, `essh-auth.js`, `manifest.json`, the supplied logo, and the Leo WorkSuite PWA icons. Do not include development-only files as runtime dependencies.
 6. Confirm the new URL and release metadata on the deployed HTTPS origin before announcing the release.
 
 **Hosting placeholder:** the app is deployed as static files; no CI workflow or privileged server-side credentials are configured here. Keep the existing HTTPS origin and path, and never put user passwords or service-role keys in the client-side app.
