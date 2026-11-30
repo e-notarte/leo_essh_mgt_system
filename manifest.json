@@ -1,7 +1,7 @@
 {
-  "name": "Leo WorkSuite ESSH Management System",
-  "short_name": "Leo WorkSuite",
-  "description": "Environment, Security, Safety & Health Management System by Leo WorkSuite.",
+  "name": "Leo WorkSuite Safety & Compliance",
+  "short_name": "Safety & Compliance",
+  "description": "Safety and compliance management for environmental, security, occupational safety, and health workflows by Leo WorkSuite.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
