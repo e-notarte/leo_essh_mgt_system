@@ -73,6 +73,8 @@
     .button-primary:hover { background: var(--green-dark); }
     .button-secondary { border-color: #d7dee7; color: #263248; background: #fff; }
     .button-secondary:hover { border-color: #aab8c7; background: #fbfcfd; }
+    .install-button { display: none; border-color: #c6e8dc; color: var(--green-dark); }
+    .install-button.is-visible { display: inline-flex; }
 
     .hero {
       min-height: 690px;
@@ -178,6 +180,7 @@
       .nav-links { display: none; }
       .header-actions { gap: 12px; }
       .header-actions .button { min-height: 38px; padding: 0 12px; font-size: 11px; }
+      .install-button { gap: 5px; }
       .hero { min-height: auto; padding: 70px 16px 0; }
       h1 { font-size: clamp(34px,9vw,46px); letter-spacing: -1.7px; }
       .hero-description { margin-top: 16px; font-size: 13px; }
@@ -216,7 +219,7 @@
       .header-inner { width: calc(100% - 22px); }
       .header-actions { gap: 8px; }
       .login-link { font-size: 11px; }
-      .header-actions .button { padding: 0 9px; }
+      .header-actions .button { padding: 0 7px; font-size: 10px; }
       .hero { padding-right: 12px; padding-left: 12px; }
       .hero-actions .button { padding: 0 12px; }
       .preview-app { grid-template-columns: 76px minmax(0,1fr); }
@@ -237,6 +240,10 @@
       </nav>
       <div class="header-actions">
         <a class="login-link" href="essh_mgt_system.html">Log in</a>
+        <button class="button button-secondary install-button" id="landingInstallBtn" type="button"
+          aria-label="Install Leo WorkSuite ESSH" title="Install Leo WorkSuite ESSH">
+          <span aria-hidden="true">&#8595;</span> Install App
+        </button>
         <a class="button button-primary" href="essh_mgt_system.html">Request Demo</a>
       </div>
     </div>
@@ -334,6 +341,86 @@
   </footer>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const ESSH_ORDERS_STORAGE_KEY = 'leo_worksuite_orders_v1';
+    const landingInstallButton = document.getElementById('landingInstallBtn');
+    let deferredInstallPrompt = null;
+    let appWasInstalled = false;
+
+    function customerHasEsshAppKey() {
+      try {
+        const orders = JSON.parse(localStorage.getItem(ESSH_ORDERS_STORAGE_KEY) || '[]');
+        if (!Array.isArray(orders)) {
+          console.warn('ESSH customer key record is not a valid order list.');
+          return false;
+        }
+        return orders.some(function (order) {
+          return order &&
+            order.id === 'p-essh' &&
+            typeof order.refCode === 'string' &&
+            order.refCode.trim() &&
+            typeof order.status === 'string' &&
+            order.status.trim().toLowerCase() === 'verified & active';
+        });
+      } catch (error) {
+        console.warn('Could not read the ESSH customer key record:', error);
+        return false;
+      }
+    }
+
+    function updateInstallButtonVisibility() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+      if (landingInstallButton) {
+        landingInstallButton.classList.toggle(
+          'is-visible',
+          customerHasEsshAppKey() && !appWasInstalled && !isStandalone
+        );
+      }
+    }
+
+    landingInstallButton.addEventListener('click', function () {
+      if (!customerHasEsshAppKey()) {
+        updateInstallButtonVisibility();
+        return;
+      }
+      if (!deferredInstallPrompt) {
+        window.alert('To install, use the Install App option in your browser menu.');
+        return;
+      }
+
+      try {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function () {
+          deferredInstallPrompt = null;
+        }).catch(function (error) {
+          console.warn('Could not complete the ESSH app installation prompt:', error);
+          deferredInstallPrompt = null;
+        });
+      } catch (error) {
+        console.warn('Could not complete the ESSH app installation prompt:', error);
+        deferredInstallPrompt = null;
+      }
+    });
+
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      updateInstallButtonVisibility();
+    });
+
+    window.addEventListener('appinstalled', function () {
+      appWasInstalled = true;
+      deferredInstallPrompt = null;
+      updateInstallButtonVisibility();
+    });
+
+    window.addEventListener('storage', function (event) {
+      if (event.key === ESSH_ORDERS_STORAGE_KEY) updateInstallButtonVisibility();
+    });
+    window.addEventListener('pageshow', updateInstallButtonVisibility);
+    window.addEventListener('focus', updateInstallButtonVisibility);
+    updateInstallButtonVisibility();
 
     document.querySelectorAll('a[href="essh_mgt_system.html"]').forEach(function (link) {
       link.addEventListener('click', function () {
