@@ -8,6 +8,10 @@ Application records are stored in browser `localStorage` under the `essh_*_clean
 
 The previously installed PWA continues to use its cached app when offline. Update checks are skipped while offline. For future releases that require a data migration, first export and verify a restorable backup of all `essh_*_clean_v1` values, then run the migration transactionally and retain the backup until the updated app confirms success. On migration failure, keep the old values and restore from that backup; do not activate a release that cannot safely recover data.
 
+## Authentication
+
+The landing-page sign-in uses Supabase Auth. Create and manage users in the Supabase dashboard; user passwords and service-role keys must never be embedded in the static app. `essh-auth.js` contains only the project URL and browser-safe publishable key. An authenticated session is stored in browser `localStorage` and is required to open either management page. ESSH records remain local to the browser: Supabase sign-in does not encrypt those records or provide server-side access control for them.
+
 ## Setup and local testing
 
 Serve this directory over HTTPS (or from `localhost` during development); service workers do not work from arbitrary `file://` URLs. No build command is needed. Node.js is required only for the test suite:
@@ -25,10 +29,10 @@ The public login/landing page opens `index.html`; the existing management applic
 2. Update `ESSH_APP_VERSION` in `essh_mgt_system.html` and `essh.html`, `APP_VERSION` and `RELEASE_NOTES` in `sw.js`, and `version` in `package.json`.
 3. Run `npm test`.
 4. Publish the complete static app directory to the same HTTPS origin and path used by existing users. Configure your hosting provider to serve HTTPS and avoid stale caching of `sw.js` (revalidate it on each request); ordinary app assets may use normal cache headers.
-5. Also publish a downloadable archive such as `Leo-WorkSuite-ESSH-<version>.zip` containing all runtime files: both HTML pages, `sw.js`, `update-manager.js`, `manifest.json`, the supplied logo, and the Leo WorkSuite PWA icons. Do not include development-only files as runtime dependencies.
+5. Also publish a downloadable archive such as `Leo-WorkSuite-ESSH-<version>.zip` containing all runtime files: both HTML pages, `sw.js`, `update-manager.js`, `essh-auth.js`, `manifest.json`, the supplied logo, and the Leo WorkSuite PWA icons. Do not include development-only files as runtime dependencies.
 6. Confirm the new URL and release metadata on the deployed HTTPS origin before announcing the release.
 
-**Hosting placeholder:** no production host, URL, CI workflow, or credentials are configured in this repository. Supply your HTTPS hosting origin/path and a valid TLS certificate through your chosen hosting provider, then publish the static files there; do not put credentials in the client-side app.
+**Hosting placeholder:** the app is deployed as static files; no CI workflow or privileged server-side credentials are configured here. Keep the existing HTTPS origin and path, and never put user passwords or service-role keys in the client-side app.
 
 The browser verifies the same-origin service worker through its secure-context and HTTPS/TLS rules. The PWA platform does not provide signed desktop installers or a separate publisher-signature verification channel for this static app. This implementation installs only files fetched/cached by the browser's service worker; it does not download or execute an installer.
 
