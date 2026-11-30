@@ -3,8 +3,8 @@
    Auto-caching, Offline Resilience & Seamless Background Updating
    ========================================================================== */
 
-const APP_VERSION = '1.0.4';
-const RELEASE_NOTES = 'Leo WorkSuite branding and refreshed navy-and-emerald theme.';
+const APP_VERSION = '1.0.5';
+const RELEASE_NOTES = 'Added Supabase sign-in for the ESSH workspace.';
 const CACHE_NAME = `rii-essh-cache-v${APP_VERSION}`;
 
 const PRECACHE_ASSETS = [
@@ -14,6 +14,7 @@ const PRECACHE_ASSETS = [
   './essh.html',
   './manifest.json',
   './update-manager.js',
+  './essh-auth.js',
   './Leo_WorkSuite_Logo.png',
   './leo-icon-192.png',
   './leo-icon-512.png'
