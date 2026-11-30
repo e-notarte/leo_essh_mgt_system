@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leo WorkSuite | ESSH Management Module</title>
+  <title>Leo WorkSuite | Safety &amp; Compliance</title>
 
   <!-- Global Tab Icon (Favicon) & PWA Manifest -->
   <link rel="icon" type="image/png" href="leo-icon-192.png">
@@ -1316,7 +1316,7 @@
     </div>
 
     <div class="header-center-title">
-      <i class="fa-solid fa-shield-halved"></i> Environment, Security, Safety &amp; Health Module
+      <i class="fa-solid fa-shield-halved"></i> Safety &amp; Compliance Module
     </div>
 
     <div class="header-right">
@@ -1344,7 +1344,7 @@
         <div class="user-dropdown-menu" id="userDropdownMenu">
           <div class="dropdown-header">
             <strong id="dropdownUserName">Safety Admin (SO4)</strong>
-            <span id="dropdownUserRole">Lead Safety Officer 4 • Corporate ESSH</span>
+            <span id="dropdownUserRole">Lead Safety Officer 4 • Corporate Safety &amp; Compliance</span>
           </div>
           <div class="dropdown-divider"></div>
           <button type="button" class="dropdown-item" onclick="openAccountModal()">
@@ -1529,7 +1529,7 @@
 
       <div class="sidebar-footer">
         <strong>Leo WorkSuite</strong>
-        <span>ESSH Management Module</span>
+        <span>Safety &amp; Compliance Module</span>
         <div style="font-size:0.68rem; color:var(--accent); margin-top:2px;">App version 01</div>
       </div>
     </aside>
@@ -1543,7 +1543,7 @@
       <section id="view-user-dashboard" class="view-section active">
         <div class="view-header">
           <div class="view-title-group">
-            <h2><i class="fa-solid fa-chart-pie" style="color:var(--accent);"></i> ESSH User Dashboard</h2>
+            <h2><i class="fa-solid fa-chart-pie" style="color:var(--accent);"></i> Safety &amp; Compliance Dashboard</h2>
             <p>Real-time oversight of Environment, Security, Occupational Safety, Health metrics and emergency
               readiness.</p>
           </div>
@@ -1774,7 +1774,7 @@
       </section>
       <section id="view-calendar" class="view-section">
         <div class="view-header"><div class="view-title-group"><h2><i class="fa-solid fa-calendar-days" style="color:var(--accent);"></i> Calendar &amp; Deliverables</h2><p>Coordinate inspections, audits, training, drills, meetings and submissions.</p></div></div>
-        <div class="data-card"><div class="data-card-header"><span class="data-card-title">ESSH Calendar</span><span class="status-badge badge-pending">Not configured</span></div><div class="data-card-body"><p class="text-muted">No activities or deliverables are scheduled.</p></div></div>
+        <div class="data-card"><div class="data-card-header"><span class="data-card-title">Safety &amp; Compliance Calendar</span><span class="status-badge badge-pending">Not configured</span></div><div class="data-card-body"><p class="text-muted">No activities or deliverables are scheduled.</p></div></div>
       </section>
       <section id="view-decisions" class="view-section">
         <div class="view-header"><div class="view-title-group"><h2><i class="fa-solid fa-gavel" style="color:var(--accent);"></i> Decision Tracker</h2><p>Track management issues, evidence, options, decisions and implementation.</p></div></div>
@@ -2466,7 +2466,7 @@
       <section id="view-recycle-bin" class="view-section">
         <div class="view-header">
           <div class="view-title-group">
-            <h2><i class="fa-solid fa-trash-can" style="color:var(--danger);"></i> ESSH Recycle Bin</h2>
+            <h2><i class="fa-solid fa-trash-can" style="color:var(--danger);"></i> Safety &amp; Compliance Recycle Bin</h2>
             <p>Safely recover deleted safety records, JHAs, medical equipment, personnel profiles, and statutory
               filings, or permanently purge them.</p>
           </div>
@@ -2617,7 +2617,7 @@
             </div>
             <div class="form-group">
               <label>Assigned Facility / Division</label>
-              <input type="text" id="accSite" class="form-control-neat" value="Leo WorkSuite ESSH Command"
+              <input type="text" id="accSite" class="form-control-neat" value="Leo WorkSuite Safety &amp; Compliance"
                 placeholder="Enter site">
             </div>
           </div>
@@ -2642,7 +2642,7 @@
       <div class="lock-logo-wrap">
         <img src="Leo_WorkSuite_Logo.png" alt="Leo WorkSuite" onerror="this.style.display='none'">
         <h2>Leo WorkSuite</h2>
-        <p>Environment, Security, Safety &amp; Health Module</p>
+        <p>Safety &amp; Compliance Module</p>
       </div>
 
       <div class="lock-user-box">
@@ -2654,7 +2654,7 @@
       </div>
 
       <div style="margin:20px 0; text-align:center; font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
-        Your session has ended securely. Re-authenticate to access ESSH incident command, registries, and compliance
+        Your session has ended securely. Re-authenticate to access Safety &amp; Compliance incident response, registries, and compliance
         logs.
       </div>
 
@@ -3349,7 +3349,7 @@
        JAVASCRIPT LOGIC & LOCALSTORAGE PERSISTENCE
        ======================================================================== -->
   <script>
-    const ESSH_APP_VERSION = '1.0.7';
+    const ESSH_APP_VERSION = '1.0.9';
 
     ESSHAuth.getSession().then(function (session) {
       if (!session) {
@@ -3576,7 +3576,7 @@
 
     function handleLogout() {
       closeUserDropdown();
-      if (!confirm('Are you sure you want to log out of the ESSH Management Module?')) return;
+      if (!confirm('Are you sure you want to log out of the Safety & Compliance Module?')) return;
       ESSHAuth.signOut().catch(function (error) {
         console.warn('Could not revoke the ESSH sign-in session:', error);
       }).finally(function () {
@@ -3653,7 +3653,7 @@
 
     function handleLogout() {
       closeUserDropdown();
-      if (!confirm('Are you sure you want to log out of the ESSH Management Module?')) return;
+      if (!confirm('Are you sure you want to log out of the Safety & Compliance Module?')) return;
       ESSHAuth.signOut().catch(function (error) {
         console.warn('Could not revoke the ESSH sign-in session:', error);
       }).finally(function () {
@@ -4170,7 +4170,7 @@
               <img src="Leo_WorkSuite_Logo.png" alt="Leo WorkSuite" style="height:44px; width:auto;" onerror="this.style.display='none'">
               <div>
                 <h3 style="color:#12385a; font-size:1.15rem; margin:0;">Leo WorkSuite</h3>
-                <div style="font-size:0.75rem; color:#64748b;">Environment, Security, Safety &amp; Health Module</div>
+                <div style="font-size:0.75rem; color:#64748b;">Safety &amp; Compliance Module</div>
               </div>
             </div>
             <div style="text-align:right;">
