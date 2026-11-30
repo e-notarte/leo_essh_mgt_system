@@ -3,8 +3,8 @@
    Auto-caching, Offline Resilience & Seamless Background Updating
    ========================================================================== */
 
-const APP_VERSION = '1.0.6';
-const RELEASE_NOTES = 'Added email and phone demo requests.';
+const APP_VERSION = '1.0.7';
+const RELEASE_NOTES = 'Keep the landing page visible until sign-in is requested.';
 const CACHE_NAME = `rii-essh-cache-v${APP_VERSION}`;
 
 const PRECACHE_ASSETS = [
