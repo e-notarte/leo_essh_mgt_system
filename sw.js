@@ -3,8 +3,8 @@
    Auto-caching, Offline Resilience & Seamless Background Updating
    ========================================================================== */
 
-const APP_VERSION = '1.0.5';
-const RELEASE_NOTES = 'Added Supabase sign-in for the ESSH workspace.';
+const APP_VERSION = '1.0.6';
+const RELEASE_NOTES = 'Added email and phone demo requests.';
 const CACHE_NAME = `rii-essh-cache-v${APP_VERSION}`;
 
 const PRECACHE_ASSETS = [
