@@ -73,8 +73,7 @@
     .button-primary:hover { background: var(--green-dark); }
     .button-secondary { border-color: #d7dee7; color: #263248; background: #fff; }
     .button-secondary:hover { border-color: #aab8c7; background: #fbfcfd; }
-    .install-button { display: none; border-color: #c6e8dc; color: var(--green-dark); }
-    .install-button.is-visible { display: inline-flex; }
+    .install-button { border-color: #c6e8dc; color: var(--green-dark); }
 
     .hero {
       min-height: 690px;
@@ -342,48 +341,10 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const ESSH_ORDERS_STORAGE_KEY = 'leo_worksuite_orders_v1';
     const landingInstallButton = document.getElementById('landingInstallBtn');
     let deferredInstallPrompt = null;
-    let appWasInstalled = false;
-
-    function customerHasEsshAppKey() {
-      try {
-        const orders = JSON.parse(localStorage.getItem(ESSH_ORDERS_STORAGE_KEY) || '[]');
-        if (!Array.isArray(orders)) {
-          console.warn('ESSH customer key record is not a valid order list.');
-          return false;
-        }
-        return orders.some(function (order) {
-          return order &&
-            order.id === 'p-essh' &&
-            typeof order.refCode === 'string' &&
-            order.refCode.trim() &&
-            typeof order.status === 'string' &&
-            order.status.trim().toLowerCase() === 'verified & active';
-        });
-      } catch (error) {
-        console.warn('Could not read the ESSH customer key record:', error);
-        return false;
-      }
-    }
-
-    function updateInstallButtonVisibility() {
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
-        window.navigator.standalone === true;
-      if (landingInstallButton) {
-        landingInstallButton.classList.toggle(
-          'is-visible',
-          customerHasEsshAppKey() && !appWasInstalled && !isStandalone
-        );
-      }
-    }
 
     landingInstallButton.addEventListener('click', function () {
-      if (!customerHasEsshAppKey()) {
-        updateInstallButtonVisibility();
-        return;
-      }
       if (!deferredInstallPrompt) {
         window.alert('To install, use the Install App option in your browser menu.');
         return;
@@ -406,21 +367,11 @@
     window.addEventListener('beforeinstallprompt', function (event) {
       event.preventDefault();
       deferredInstallPrompt = event;
-      updateInstallButtonVisibility();
     });
 
     window.addEventListener('appinstalled', function () {
-      appWasInstalled = true;
       deferredInstallPrompt = null;
-      updateInstallButtonVisibility();
     });
-
-    window.addEventListener('storage', function (event) {
-      if (event.key === ESSH_ORDERS_STORAGE_KEY) updateInstallButtonVisibility();
-    });
-    window.addEventListener('pageshow', updateInstallButtonVisibility);
-    window.addEventListener('focus', updateInstallButtonVisibility);
-    updateInstallButtonVisibility();
 
     document.querySelectorAll('a[href="essh_mgt_system.html"]').forEach(function (link) {
       link.addEventListener('click', function () {
