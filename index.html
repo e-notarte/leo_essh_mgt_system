@@ -2,368 +2,343 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Leo WorkSuite ESSH Management centralizes environmental compliance, security readiness, occupational safety, health monitoring, and emergency response.">
   <title>Leo WorkSuite | ESSH Management</title>
-  <link rel="icon" type="image/png" href="leo-icon-192.png">
+  <link rel="icon" type="image/png" href="Leo_WorkSuite_Logo.png">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#08765f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
-      --primary: #12385a;
-      --primary-dark: #0c2945;
-      --accent: #0b896b;
-      --accent-hover: #087257;
-      --bg: #f5f8fb;
-      --surface: #ffffff;
-      --border: #e5ebf1;
-      --text: #162033;
+      color-scheme: light;
+      --ink: #0e1426;
       --muted: #64748b;
+      --green: #07966f;
+      --green-dark: #087c60;
+      --navy: #143957;
+      --line: #e2e8ef;
+      --surface: #fff;
+      --canvas: #f7f9fb;
+      font-family: Poppins, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
 
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-family: "Poppins", sans-serif;
-      color: var(--text);
-      background: var(--surface);
-    }
-
-    .topbar {
-      height: 74px;
+    .site-header {
+      height: 72px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 38px;
-      border-bottom: 1px solid rgba(18, 56, 90, 0.08);
-      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.96);
     }
-
-    .brand {
-      display: flex;
+    .header-inner {
+      width: min(100% - 48px, 1120px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      text-decoration: none;
     }
-
-    .brand img { height: 52px; width: auto; }
-
-    .topnav {
-      display: flex;
-      align-items: center;
-      gap: 34px;
-    }
-
-    .topnav a {
-      color: #334155;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .topnav .demo-link {
+    .brand { display: inline-flex; align-items: center; width: fit-content; }
+    .brand img { display: block; width: 132px; height: 48px; object-fit: contain; object-position: left center; }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: #3d4658; font-size: 13px; font-weight: 500; }
+    .nav-links a:hover, .login-link:hover { color: var(--green); }
+    .header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 22px; font-size: 12px; font-weight: 500; }
+    .login-link { color: #273248; }
+    .button {
+      display: inline-flex;
       min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      padding: 0 18px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .hero {
-      min-height: calc(100vh - 74px);
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(390px, 0.95fr);
-      align-items: center;
-      gap: 55px;
-      padding: 48px max(38px, 5vw);
-      background:
-        radial-gradient(circle at 88% 12%, rgba(11,137,107,0.12), transparent 23%),
-        linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
-    }
-
-    .hero-copy { max-width: 730px; }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 1.7px;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      max-width: 720px;
-      color: var(--primary);
-      font-size: clamp(2.35rem, 4.2vw, 4.35rem);
-      line-height: 1.06;
-      letter-spacing: -2.2px;
-    }
-
-    .hero-copy > p {
-      max-width: 650px;
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.75;
-    }
-
-    .feature-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .feature-pills span {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      color: #475569;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .feature-pills i { color: var(--accent); }
-
-    .login-card {
-      width: min(100%, 440px);
-      justify-self: end;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 34px;
-      background: var(--surface);
-      box-shadow: 0 18px 45px rgba(18,56,90,0.12);
-    }
-
-    .login-card h2 {
-      color: var(--primary);
-      font-size: 1.45rem;
-    }
-
-    .login-card > p {
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .login-form {
-      display: grid;
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 7px;
-      color: #475569;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .input-wrap { position: relative; }
-
-    .input-wrap i {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #94a3b8;
-      font-size: 0.82rem;
-    }
-
-    .input-wrap input {
-      width: 100%;
-      height: 48px;
-      border: 1px solid #dfe6ee;
-      border-radius: 8px;
-      padding: 0 14px 0 42px;
-      outline: none;
-      font: inherit;
-      color: var(--text);
-      background: #fff;
-    }
-
-    .input-wrap input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(11,137,107,0.1);
-    }
-
-    .login-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.74rem;
-    }
-
-    .login-meta label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--muted);
-    }
-
-    .login-meta a { color: var(--accent); text-decoration: none; }
-
-    .login-button,
-    .demo-button {
-      width: 100%;
-      min-height: 48px;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border-radius: 8px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 7px;
       font: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background .16s ease, box-shadow .16s ease, transform .16s ease;
       cursor: pointer;
     }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { color: #fff; background: var(--green); box-shadow: 0 6px 14px rgba(7,150,111,.16); }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-secondary { border-color: #d7dee7; color: #263248; background: #fff; }
+    .button-secondary:hover { border-color: #aab8c7; background: #fbfcfd; }
 
-    .login-button {
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
+    .hero {
+      min-height: 690px;
+      overflow: hidden;
+      padding: 88px 24px 0;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(12,137,107,.045), transparent 48%),
+        var(--canvas);
+      text-align: center;
     }
-
-    .login-button:hover { background: var(--accent-hover); }
-
-    .demo-button {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--primary);
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #94a3b8;
-      font-size: 0.68rem;
+    .hero-copy { max-width: 900px; margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 15px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.55px;
       text-transform: uppercase;
     }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: var(--border);
+    h1 {
+      max-width: 900px;
+      margin: 0 auto;
+      color: #0d1325;
+      font-size: clamp(36px, 4.1vw, 52px);
+      font-weight: 600;
+      letter-spacing: -2.35px;
+      line-height: 1.13;
     }
-
-    .login-error {
-      min-height: 18px;
-      color: #dc2626;
-      font-size: 0.72rem;
+    .hero-description {
+      max-width: 660px;
+      margin: 20px auto 0;
+      color: #526176;
+      font-size: 14px;
+      line-height: 1.8;
     }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
-    @media (max-width: 900px) {
-      .topbar { height: 66px; padding: 0 20px; }
-      .topnav a:not(.demo-link) { display: none; }
-      .topnav { gap: 12px; }
-
-      .hero {
-        min-height: calc(100vh - 66px);
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 34px 20px 48px;
-      }
-
-      .hero h1 { font-size: clamp(2.05rem, 10vw, 3.2rem); letter-spacing: -1.2px; }
-      .hero-copy { text-align: left; }
-      .login-card { justify-self: center; width: 100%; padding: 26px 20px; }
+    .product-frame {
+      width: min(100%, 980px);
+      margin: 54px auto 0;
+      padding: 8px;
+      border: 1px solid #dfe5ec;
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+      background: #e8edf2;
+      box-shadow: 0 18px 48px rgba(15,35,55,.12);
+      text-align: left;
     }
+    .product-window { min-height: 390px; overflow: hidden; border: 1px solid #d7dfe7; border-radius: 8px 8px 0 0; background: #fff; }
+    .window-bar { height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: #111827; }
+    .window-dot { width: 8px; height: 8px; border-radius: 50%; background: #fb7185; }
+    .window-dot:nth-child(2) { background: #fbbf24; }
+    .window-dot:nth-child(3) { background: #34d399; }
+    .preview-app { min-height: 354px; display: grid; grid-template-columns: 145px minmax(0,1fr); background: #f8fafc; }
+    .preview-sidebar { padding: 13px 10px; border-right: 1px solid #e8edf2; background: #fff; }
+    .preview-brand { display: block; width: 104px; height: 34px; margin: 0 0 15px 3px; object-fit: contain; object-position: left center; }
+    .preview-nav-title { margin: 12px 7px 5px; color: #8793a4; font-size: 7px; font-weight: 700; letter-spacing: .7px; }
+    .preview-nav-item { display: flex; align-items: center; gap: 8px; height: 27px; padding: 0 8px; border-radius: 5px; color: #607087; font-size: 8px; }
+    .preview-nav-item.active { color: var(--green); background: #eaf7f2; font-weight: 600; }
+    .preview-nav-icon { width: 8px; height: 8px; border: 1.4px solid currentColor; border-radius: 2px; }
+    .preview-main { min-width: 0; padding: 17px 20px 24px; }
+    .preview-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 23px; color: #69778a; font-size: 8px; }
+    .preview-top-actions { display: flex; align-items: center; gap: 12px; }
+    .preview-chip { padding: 5px 8px; border-radius: 4px; color: #087c60; background: #d9f6e9; font-size: 7px; font-weight: 600; }
+    .preview-welcome { margin: 0 0 3px; color: #1c2b40; font-size: 14px; font-weight: 600; }
+    .preview-subtitle { margin: 0; color: #7d8998; font-size: 8px; }
+    .preview-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 15px 0; }
+    .preview-stat { min-height: 75px; padding: 12px 11px; border: 1px solid #e7ebf0; border-radius: 8px; background: #fff; }
+    .preview-stat-label { color: #6b788b; font-size: 8px; }
+    .preview-stat-value { margin-top: 7px; color: #19273b; font-size: 17px; font-weight: 600; }
+    .preview-stat-foot { margin-top: 4px; color: #8995a5; font-size: 7px; }
+    .preview-content { display: grid; grid-template-columns: 1.2fr .8fr; gap: 11px; }
+    .preview-card { min-height: 135px; padding: 13px; border: 1px solid #e7ebf0; border-radius: 8px; background: #fff; }
+    .preview-card-title { margin: 0 0 11px; color: #26364b; font-size: 9px; font-weight: 600; }
+    .preview-table-head, .preview-table-row { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 8px; align-items: center; }
+    .preview-table-head { padding-bottom: 7px; border-bottom: 1px solid #edf0f3; color: #8995a5; font-size: 6px; font-weight: 700; }
+    .preview-table-row { padding-top: 10px; color: #526176; font-size: 7px; }
+    .preview-status { width: fit-content; padding: 3px 6px; border-radius: 9px; color: #087c60; background: #e8f7ef; }
+    .preview-chart { height: 75px; display: flex; align-items: flex-end; justify-content: space-around; padding: 6px 4px 0; border-bottom: 1px solid #e8edf2; background: repeating-linear-gradient(to bottom,transparent 0,transparent 23px,#f1f4f7 24px); }
+    .preview-chart i { width: 9px; border-radius: 3px 3px 0 0; background: #0b896b; opacity: .8; }
 
-    @media (max-width: 480px) {
-      .brand img { height: 46px; }
-      .topnav .demo-link { min-height: 38px; padding: 0 12px; font-size: 0.76rem; }
-      .feature-pills { display: grid; grid-template-columns: 1fr; }
-      .feature-pills span { width: 100%; }
+    .features, .plans { padding: 76px 24px; background: #fff; }
+    .section-inner { width: min(100%, 1040px); margin: 0 auto; }
+    .section-heading { max-width: 650px; margin: 0 auto 34px; text-align: center; }
+    .section-heading h2 { margin: 0; color: #132138; font-size: clamp(26px,3vw,34px); letter-spacing: -1px; }
+    .section-heading p { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    .feature-card { padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .feature-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--green); background: #e9f7f1; font-size: 12px; font-weight: 700; }
+    .feature-card h3 { margin: 16px 0 7px; color: #1c2b40; font-size: 15px; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .plans { background: var(--canvas); }
+    .plan-callout { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .plan-callout h2 { margin: 0; color: #132138; font-size: 22px; }
+    .plan-callout p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .site-footer { padding: 22px 24px; color: #758196; background: #fff; font-size: 11px; }
+    .footer-inner { width: min(100%, 1120px); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+    @media (max-width: 700px) {
+      .site-header { height: 64px; }
+      .header-inner { width: calc(100% - 32px); grid-template-columns: 1fr auto; }
+      .brand img { width: 116px; height: 42px; }
+      .nav-links { display: none; }
+      .header-actions { gap: 12px; }
+      .header-actions .button { min-height: 38px; padding: 0 12px; font-size: 11px; }
+      .hero { min-height: auto; padding: 70px 16px 0; }
+      h1 { font-size: clamp(34px,9vw,46px); letter-spacing: -1.7px; }
+      .hero-description { margin-top: 16px; font-size: 13px; }
+      .hero-actions { margin-top: 21px; }
+      .product-frame { margin-top: 42px; padding: 5px; }
+      .product-window { min-height: 265px; }
+      .preview-app { min-height: 229px; grid-template-columns: 90px minmax(0,1fr); }
+      .preview-sidebar { padding: 10px 6px; }
+      .preview-brand { width: 74px; height: 28px; margin-bottom: 8px; }
+      .preview-nav-title { font-size: 5px; }
+      .preview-nav-item { height: 22px; gap: 5px; padding: 0 5px; font-size: 6px; }
+      .preview-main { padding: 11px 9px 16px; }
+      .preview-topbar { margin-bottom: 13px; font-size: 6px; }
+      .preview-top-actions { gap: 5px; }
+      .preview-chip { padding: 4px; font-size: 5px; }
+      .preview-welcome { font-size: 10px; }
+      .preview-subtitle { font-size: 6px; }
+      .preview-stats { gap: 5px; margin: 10px 0; }
+      .preview-stat { min-height: 56px; padding: 7px 6px; }
+      .preview-stat-label, .preview-stat-foot { font-size: 5px; }
+      .preview-stat-value { margin-top: 4px; font-size: 12px; }
+      .preview-content { gap: 5px; grid-template-columns: 1.1fr .9fr; }
+      .preview-card { min-height: 88px; padding: 7px; }
+      .preview-card-title { margin-bottom: 7px; font-size: 6px; }
+      .preview-table-head { font-size: 4px; }
+      .preview-table-row { padding-top: 6px; font-size: 5px; }
+      .preview-chart { height: 48px; }
+      .preview-chart i { width: 5px; }
+      .features, .plans { padding: 58px 18px; }
+      .feature-grid { grid-template-columns: 1fr; gap: 11px; }
+      .feature-card { padding: 18px; }
+      .plan-callout { align-items: flex-start; flex-direction: column; padding: 22px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .header-inner { width: calc(100% - 22px); }
+      .header-actions { gap: 8px; }
+      .login-link { font-size: 11px; }
+      .header-actions .button { padding: 0 9px; }
+      .hero { padding-right: 12px; padding-left: 12px; }
+      .hero-actions .button { padding: 0 12px; }
+      .preview-app { grid-template-columns: 76px minmax(0,1fr); }
+      .preview-sidebar { padding-right: 4px; padding-left: 4px; }
+      .preview-brand { width: 65px; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Leo WorkSuite home">
-      <img src="Leo_WorkSuite_Logo.png" alt="Leo WorkSuite">
-    </a>
-    <nav class="topnav" aria-label="Main navigation">
-      <a href="#features">Modules</a>
-      <a href="#" onclick="openWorkspace(); return false;">Open System</a>
-      <a class="demo-link" href="#" onclick="openWorkspace(); return false;">Request Demo</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Leo WorkSuite home">
+        <img src="Leo_WorkSuite_Logo.png" alt="Leo WorkSuite">
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#plans">Plans</a>
+      </nav>
+      <div class="header-actions">
+        <a class="login-link" href="essh_mgt_system.html">Log in</a>
+        <a class="button button-primary" href="essh_mgt_system.html">Request Demo</a>
+      </div>
+    </div>
   </header>
 
-  <main class="hero">
-    <section class="hero-copy" id="features">
-      <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Protect. Prevent. Perform.</div>
-      <h1>The Integrated ESSH Management Platform for Safer Operations</h1>
-      <p>Centralize environmental compliance, security readiness, occupational safety, health monitoring,
-        emergency response, and document control in one mission-ready system.</p>
-      <div class="feature-pills">
-        <span><i class="fa-solid fa-triangle-exclamation"></i> Job Hazard Analysis</span>
-        <span><i class="fa-solid fa-clipboard-check"></i> Compliance Tracking</span>
-        <span><i class="fa-solid fa-heart-pulse"></i> Emergency Readiness</span>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Protect. Prevent. Perform.</p>
+        <h1>The Integrated ESSH Platform for Safer Operations</h1>
+        <p class="hero-description">Centralize environmental compliance, security readiness, occupational safety, health monitoring, emergency response, and document control in one mission-ready workspace.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="essh_mgt_system.html">Explore the Workspace <span aria-hidden="true">&rarr;</span></a>
+          <a class="button button-secondary" href="#features">Discover Features</a>
+        </div>
+      </div>
+
+      <div class="product-frame" role="img" aria-label="Preview of the Leo WorkSuite ESSH dashboard">
+        <div class="product-window">
+          <div class="window-bar"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div>
+          <div class="preview-app">
+            <aside class="preview-sidebar" aria-hidden="true">
+              <img class="preview-brand" src="Leo_WorkSuite_Logo.png" alt="">
+              <div class="preview-nav-title">WORKSPACE</div>
+              <div class="preview-nav-item active"><span class="preview-nav-icon"></span>Overview</div>
+              <div class="preview-nav-item"><span class="preview-nav-icon"></span>Environment</div>
+              <div class="preview-nav-item"><span class="preview-nav-icon"></span>Security</div>
+              <div class="preview-nav-item"><span class="preview-nav-icon"></span>Safety</div>
+              <div class="preview-nav-item"><span class="preview-nav-icon"></span>Health</div>
+              <div class="preview-nav-title">OPERATIONS</div>
+              <div class="preview-nav-item"><span class="preview-nav-icon"></span>Emergency</div>
+              <div class="preview-nav-item"><span class="preview-nav-icon"></span>Documents</div>
+            </aside>
+            <div class="preview-main">
+              <div class="preview-topbar">
+                <span>ESSH workspace</span>
+                <div class="preview-top-actions"><span class="preview-chip">Operations Ready</span><span>◷</span><span>◉</span><span>ADMIN</span></div>
+              </div>
+              <h2 class="preview-welcome">Welcome to your ESSH dashboard</h2>
+              <p class="preview-subtitle">A clear view of compliance, safety, security, and health activity.</p>
+              <div class="preview-stats">
+                <div class="preview-stat"><div class="preview-stat-label">Open Actions</div><div class="preview-stat-value">12</div><div class="preview-stat-foot">Needs attention</div></div>
+                <div class="preview-stat"><div class="preview-stat-label">Compliance</div><div class="preview-stat-value">94%</div><div class="preview-stat-foot">Overall readiness</div></div>
+                <div class="preview-stat"><div class="preview-stat-label">Incidents</div><div class="preview-stat-value">3</div><div class="preview-stat-foot">Under review</div></div>
+                <div class="preview-stat"><div class="preview-stat-label">Training</div><div class="preview-stat-value">18</div><div class="preview-stat-foot">Due this month</div></div>
+              </div>
+              <div class="preview-content">
+                <div class="preview-card">
+                  <h3 class="preview-card-title">Recent activities</h3>
+                  <div class="preview-table-head"><span>ACTIVITY</span><span>AREA</span><span>STATUS</span></div>
+                  <div class="preview-table-row"><span>JHA Review</span><span>Operations</span><span class="preview-status">Active</span></div>
+                  <div class="preview-table-row"><span>Safety Inspection</span><span>Warehouse</span><span class="preview-status">Scheduled</span></div>
+                </div>
+                <div class="preview-card">
+                  <h3 class="preview-card-title">Compliance activity</h3>
+                  <div class="preview-chart" aria-hidden="true"><i style="height:34%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:91%"></i><i style="height:70%"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="login-card" aria-labelledby="login-title">
-      <h2 id="login-title">Sign in to your workspace</h2>
-      <p>Access the Leo WorkSuite ESSH Management System.</p>
-      <form class="login-form" id="loginForm">
-        <div class="field">
-          <label for="email">Email address</label>
-          <div class="input-wrap">
-            <i class="fa-solid fa-envelope"></i>
-            <input id="email" name="email" type="email" autocomplete="username" placeholder="name@company.com">
-          </div>
+    <section class="features" id="features">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">A connected safety workflow</p>
+          <h2>Everything your ESSH team needs</h2>
+          <p>Keep environmental, security, safety, and health responsibilities visible and organized across the organization.</p>
         </div>
-        <div class="field">
-          <label for="password">Password</label>
-          <div class="input-wrap">
-            <i class="fa-solid fa-lock"></i>
-            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password">
-          </div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">01</div><h3>Manage compliance</h3><p>Track permits, obligations, inspections, evidence, and corrective actions in one place.</p></article>
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">02</div><h3>Control operational risk</h3><p>Organize hazard assessments, incident records, emergency plans, and safety procedures.</p></article>
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">03</div><h3>Protect people</h3><p>Coordinate health monitoring, training, readiness, and response activities with a shared workflow.</p></article>
         </div>
-        <div class="login-meta">
-          <label><input type="checkbox" checked> Remember me</label>
-          <a href="#" onclick="document.getElementById('loginError').textContent='Please contact your system administrator.'; return false;">Forgot password?</a>
+      </div>
+    </section>
+
+    <section class="plans" id="plans">
+      <div class="section-inner">
+        <div class="plan-callout">
+          <div><h2>Ready to strengthen operations?</h2><p>Open the Leo WorkSuite ESSH workspace to explore the system.</p></div>
+          <a class="button button-primary" href="essh_mgt_system.html">Open ESSH Workspace <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="login-error" id="loginError" role="alert"></div>
-        <button class="login-button" type="submit">
-          <i class="fa-solid fa-right-to-bracket"></i> Sign In
-        </button>
-        <div class="divider">or</div>
-        <button class="demo-button" type="button" id="demoLogin">
-          <i class="fa-solid fa-gauge-high"></i> Open Demo Workspace
-        </button>
-      </form>
+      </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; <span id="year">2026</span> Leo WorkSuite</span>
+      <span>Environment, Security, Safety &amp; Health</span>
+    </div>
+  </footer>
   <script>
-    function openWorkspace() {
-      sessionStorage.setItem('leoEsshSession', 'active');
-      window.location.href = 'essh_mgt_system.html';
-    }
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    document.getElementById('demoLogin').addEventListener('click', openWorkspace);
-    document.getElementById('loginForm').addEventListener('submit', function (event) {
-      event.preventDefault();
-      openWorkspace();
+    document.querySelectorAll('a[href="essh_mgt_system.html"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        sessionStorage.setItem('leoEsshSession', 'active');
+      });
     });
 
     if ('serviceWorker' in navigator) {
