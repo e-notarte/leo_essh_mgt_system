@@ -436,6 +436,7 @@
     const installKeyError = document.getElementById('installKeyError');
     const demoRequestDialog = document.getElementById('demoRequestDialog');
     const demoRequestForm = document.getElementById('demoRequestForm');
+    const authNotice = new URLSearchParams(window.location.search).get('auth');
     let deferredInstallPrompt = null;
 
     document.getElementById('demoRequestOpenButton').addEventListener('click', function () {
@@ -466,7 +467,11 @@
     });
 
     document.getElementById('loginOpenButton').addEventListener('click', function () {
-      loginError.textContent = '';
+      loginError.textContent = authNotice === 'required'
+        ? 'Please sign in to access the ESSH workspace.'
+        : authNotice
+          ? 'Your sign-in session could not be verified. Please sign in again.'
+          : '';
       loginDialog.showModal();
       document.getElementById('loginEmail').focus();
     });
@@ -494,14 +499,6 @@
         loginSubmitButton.textContent = 'Log in';
       }
     });
-
-    const authNotice = new URLSearchParams(window.location.search).get('auth');
-    if (authNotice) {
-      loginError.textContent = authNotice === 'required'
-        ? 'Please sign in to access the ESSH workspace.'
-        : 'Your sign-in session could not be verified. Please sign in again.';
-      loginDialog.showModal();
-    }
 
     function normalizeAppKey(key) {
       return key.trim().toUpperCase().replace(/[\s-]/g, '');
