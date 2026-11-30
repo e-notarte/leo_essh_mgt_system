@@ -81,6 +81,7 @@
     .button-secondary { border-color: #d7dee7; color: #263248; background: #fff; }
     .button-secondary:hover { border-color: #aab8c7; background: #fbfcfd; }
     .install-button { border-color: #c6e8dc; color: var(--green-dark); }
+    .install-button[hidden] { display: none; }
     .key-dialog {
       width: min(440px, calc(100% - 32px));
       margin: auto;
@@ -438,6 +439,11 @@
     const demoRequestForm = document.getElementById('demoRequestForm');
     const authNotice = new URLSearchParams(window.location.search).get('auth');
     let deferredInstallPrompt = null;
+    const isInstalledApp = (window.matchMedia &&
+      window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (isInstalledApp) {
+      landingInstallButton.hidden = true;
+    }
 
     document.getElementById('demoRequestOpenButton').addEventListener('click', function () {
       demoRequestDialog.showModal();
@@ -579,6 +585,7 @@
 
     window.addEventListener('appinstalled', function () {
       deferredInstallPrompt = null;
+      landingInstallButton.hidden = true;
     });
 
     if ('serviceWorker' in navigator) {
