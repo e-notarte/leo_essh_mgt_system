@@ -52,7 +52,14 @@
     .nav-links { display: flex; align-items: center; gap: 34px; color: #3d4658; font-size: 13px; font-weight: 500; }
     .nav-links a:hover, .login-link:hover { color: var(--green); }
     .header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 22px; font-size: 12px; font-weight: 500; }
-    .login-link { color: #273248; }
+    .login-link {
+      padding: 0;
+      border: 0;
+      color: #273248;
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
     .button {
       display: inline-flex;
       min-height: 42px;
@@ -86,7 +93,7 @@
     }
     .key-dialog::backdrop { background: rgba(15,23,42,.48); backdrop-filter: blur(2px); }
     .key-dialog h2 { margin: 0; color: #132138; font-size: 21px; }
-    .key-dialog > p { margin: 8px 0 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .key-dialog p { margin: 8px 0 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
     .key-dialog label { display: block; margin-bottom: 7px; color: #475569; font-size: 12px; font-weight: 600; }
     .key-dialog input {
       width: 100%;
@@ -265,7 +272,7 @@
         <a href="#plans">Plans</a>
       </nav>
       <div class="header-actions">
-        <a class="login-link" href="essh_mgt_system.html">Log in</a>
+        <button class="login-link" id="loginOpenButton" type="button">Log in</button>
         <button class="button button-secondary install-button" id="landingInstallBtn" type="button"
           aria-label="Install Leo WorkSuite ESSH" title="Install Leo WorkSuite ESSH">
           <span aria-hidden="true">&#8595;</span> Install App
@@ -365,6 +372,21 @@
       <span>Environment, Security, Safety &amp; Health</span>
     </div>
   </footer>
+  <dialog class="key-dialog" id="loginDialog" aria-labelledby="loginTitle">
+    <form id="loginForm">
+      <h2 id="loginTitle">Sign in to your workspace</h2>
+      <p>Use your Leo WorkSuite ESSH account to continue.</p>
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" autocomplete="username" placeholder="admin@leoworksuite.com" required>
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+      <p class="key-dialog-error" id="loginError" role="alert" aria-live="polite"></p>
+      <div class="key-dialog-actions">
+        <button class="button button-secondary" id="cancelLogin" type="button">Cancel</button>
+        <button class="button button-primary" id="loginSubmitButton" type="submit">Log in</button>
+      </div>
+    </form>
+  </dialog>
   <dialog class="key-dialog" id="installKeyDialog" aria-labelledby="installKeyTitle">
     <form id="installKeyForm">
       <h2 id="installKeyTitle">Enter your ESSH app key</h2>
@@ -378,15 +400,58 @@
       </div>
     </form>
   </dialog>
+  <script src="./essh-auth.js"></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    const loginDialog = document.getElementById('loginDialog');
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const loginSubmitButton = document.getElementById('loginSubmitButton');
     const landingInstallButton = document.getElementById('landingInstallBtn');
     const installKeyDialog = document.getElementById('installKeyDialog');
     const installKeyForm = document.getElementById('installKeyForm');
     const installKeyInput = document.getElementById('installKeyInput');
     const installKeyError = document.getElementById('installKeyError');
     let deferredInstallPrompt = null;
+
+    document.getElementById('loginOpenButton').addEventListener('click', function () {
+      loginError.textContent = '';
+      loginDialog.showModal();
+      document.getElementById('loginEmail').focus();
+    });
+
+    document.getElementById('cancelLogin').addEventListener('click', function () {
+      loginDialog.close();
+    });
+
+    loginForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      loginError.textContent = '';
+      loginSubmitButton.disabled = true;
+      loginSubmitButton.textContent = 'Signing in...';
+      try {
+        await ESSHAuth.signIn(
+          document.getElementById('loginEmail').value,
+          document.getElementById('loginPassword').value
+        );
+        window.location.replace('essh_mgt_system.html');
+      } catch (error) {
+        console.warn('ESSH sign-in failed:', error);
+        loginError.textContent = error.message || 'Sign-in failed. Check your credentials and try again.';
+      } finally {
+        loginSubmitButton.disabled = false;
+        loginSubmitButton.textContent = 'Log in';
+      }
+    });
+
+    const authNotice = new URLSearchParams(window.location.search).get('auth');
+    if (authNotice) {
+      loginError.textContent = authNotice === 'required'
+        ? 'Please sign in to access the ESSH workspace.'
+        : 'Your sign-in session could not be verified. Please sign in again.';
+      loginDialog.showModal();
+    }
 
     function normalizeAppKey(key) {
       return key.trim().toUpperCase().replace(/[\s-]/g, '');
@@ -467,12 +532,6 @@
 
     window.addEventListener('appinstalled', function () {
       deferredInstallPrompt = null;
-    });
-
-    document.querySelectorAll('a[href="essh_mgt_system.html"]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        sessionStorage.setItem('leoEsshSession', 'active');
-      });
     });
 
     if ('serviceWorker' in navigator) {
