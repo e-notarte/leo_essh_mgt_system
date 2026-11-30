@@ -74,6 +74,33 @@
     .button-secondary { border-color: #d7dee7; color: #263248; background: #fff; }
     .button-secondary:hover { border-color: #aab8c7; background: #fbfcfd; }
     .install-button { border-color: #c6e8dc; color: var(--green-dark); }
+    .key-dialog {
+      width: min(440px, calc(100% - 32px));
+      margin: auto;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 24px 70px rgba(15,35,55,.24);
+    }
+    .key-dialog::backdrop { background: rgba(15,23,42,.48); backdrop-filter: blur(2px); }
+    .key-dialog h2 { margin: 0; color: #132138; font-size: 21px; }
+    .key-dialog > p { margin: 8px 0 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .key-dialog label { display: block; margin-bottom: 7px; color: #475569; font-size: 12px; font-weight: 600; }
+    .key-dialog input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid #d7dee7;
+      border-radius: 7px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+    }
+    .key-dialog input:focus { outline: 3px solid rgba(7,150,111,.15); border-color: var(--green); }
+    .key-dialog-error { min-height: 20px; margin: 7px 0 12px; color: #dc2626; font-size: 12px; }
+    .key-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
 
     .hero {
       min-height: 690px;
@@ -338,13 +365,59 @@
       <span>Environment, Security, Safety &amp; Health</span>
     </div>
   </footer>
+  <dialog class="key-dialog" id="installKeyDialog" aria-labelledby="installKeyTitle">
+    <form id="installKeyForm">
+      <h2 id="installKeyTitle">Enter your ESSH app key</h2>
+      <p>Verify your app key before installing Leo WorkSuite ESSH.</p>
+      <label for="installKeyInput">App key</label>
+      <input id="installKeyInput" type="password" autocomplete="off" required>
+      <p class="key-dialog-error" id="installKeyError" role="alert" aria-live="polite"></p>
+      <div class="key-dialog-actions">
+        <button class="button button-secondary" id="cancelInstallKey" type="button">Cancel</button>
+        <button class="button button-primary" type="submit">Verify &amp; Install</button>
+      </div>
+    </form>
+  </dialog>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const landingInstallButton = document.getElementById('landingInstallBtn');
+    const installKeyDialog = document.getElementById('installKeyDialog');
+    const installKeyForm = document.getElementById('installKeyForm');
+    const installKeyInput = document.getElementById('installKeyInput');
+    const installKeyError = document.getElementById('installKeyError');
     let deferredInstallPrompt = null;
 
-    landingInstallButton.addEventListener('click', function () {
+    function normalizeAppKey(key) {
+      return key.trim().toUpperCase().replace(/[\s-]/g, '');
+    }
+
+    function isValidEsshAppKey(rawKey) {
+      const enteredKey = normalizeAppKey(rawKey);
+      if (!enteredKey) return false;
+      if (enteredKey === '09484093636') return true;
+
+      try {
+        const orders = JSON.parse(localStorage.getItem('leo_worksuite_orders_v1') || '[]');
+        if (!Array.isArray(orders)) {
+          console.warn('ESSH customer key record is not a valid order list.');
+          return false;
+        }
+        return orders.some(function (order) {
+          return order &&
+            order.id === 'p-essh' &&
+            typeof order.refCode === 'string' &&
+            typeof order.status === 'string' &&
+            order.status.trim().toLowerCase() === 'verified & active' &&
+            normalizeAppKey(order.refCode) === enteredKey;
+        });
+      } catch (error) {
+        console.warn('Could not verify the ESSH customer key:', error);
+        return false;
+      }
+    }
+
+    function installEsshApp() {
       if (!deferredInstallPrompt) {
         window.alert('To install, use the Install App option in your browser menu.');
         return;
@@ -362,6 +435,29 @@
         console.warn('Could not complete the ESSH app installation prompt:', error);
         deferredInstallPrompt = null;
       }
+    }
+
+    landingInstallButton.addEventListener('click', function () {
+      installKeyError.textContent = '';
+      installKeyInput.value = '';
+      installKeyDialog.showModal();
+      installKeyInput.focus();
+    });
+
+    document.getElementById('cancelInstallKey').addEventListener('click', function () {
+      installKeyDialog.close();
+    });
+
+    installKeyForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!isValidEsshAppKey(installKeyInput.value)) {
+        installKeyError.textContent = 'This key was not recognized for ESSH. Check the key and try again.';
+        installKeyInput.focus();
+        return;
+      }
+      installKeyDialog.close();
+      installKeyInput.value = '';
+      installEsshApp();
     });
 
     window.addEventListener('beforeinstallprompt', function (event) {
